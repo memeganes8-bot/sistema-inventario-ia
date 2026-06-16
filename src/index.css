@@ -1,0 +1,3 @@
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+input, select, button, textarea { font-family: inherit; }
