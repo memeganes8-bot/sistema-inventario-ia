@@ -33,7 +33,7 @@ export default function Reporte({ productos }) {
       <div className="page-header">
         <div>
           <h1>Análisis con IA</h1>
-          <p>Powered by Groq · Llama 3.3 70B</p>
+          <p>Powered by Groq · GPT-OSS 120B</p>
         </div>
         <button className="btn-ai" onClick={analizar} disabled={cargando}>
           {cargando ? <span className="spinner" /> : '🤖'}

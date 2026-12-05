@@ -22,20 +22,22 @@ ${JSON.stringify(productos, null, 2)}`
         Authorization: `Bearer ${API_KEY}`,
       },
       body: JSON.stringify({
-        model: 'llama-3.3-70b-versatile',
+        model: 'openai/gpt-oss-120b',
         messages: [{ role: 'user', content: prompt }],
-        max_tokens: 1024,
+        max_tokens: 2048,
         temperature: 0.7,
       }),
     })
 
     if (!response.ok) {
-      throw new Error(`Error ${response.status}: ${response.statusText}`)
+      const detalle = await response.text()
+      throw new Error(`Groq ${response.status}: ${detalle}`)
     }
 
     const data = await response.json()
     return data.choices[0].message.content
   } catch (error) {
-    throw new Error('No se pudo conectar con la IA. Verifica tu API key de Groq.')
+    console.error('Groq error:', error)
+    throw error
   }
 }
